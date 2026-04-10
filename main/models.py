@@ -11,6 +11,7 @@ class Project(models.Model):
     github_link = models.URLField()
     demo_link = models.URLField(blank=True, null=True)
     image = models.ImageField(upload_to='projects/')
+    image_ru = models.ImageField(upload_to='projects/', blank=True, null=True)
 
     def localized_title(self, lang='en'):
         if lang == 'ru' and self.title_ru:
@@ -26,6 +27,11 @@ class Project(models.Model):
         if lang == 'ru' and self.technologies_ru:
             return self.technologies_ru
         return self.technologies
+
+    def localized_image(self, lang='en'):
+        if lang == 'ru' and self.image_ru:
+            return self.image_ru
+        return self.image
 
     def __str__(self):
         return self.title

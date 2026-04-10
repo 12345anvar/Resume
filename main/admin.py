@@ -23,6 +23,6 @@ class ProjectAdmin(admin.ModelAdmin):
             'fields': ('title_ru', 'description_ru', 'technologies_ru'),
         }),
         ('Links & Media', {
-            'fields': ('github_link', 'demo_link', 'image'),
+            'fields': ('github_link', 'demo_link', 'image', 'image_ru'),
         }),
     )
