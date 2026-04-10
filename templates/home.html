@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if current_language == 'ru' %}Анваржон | Портфолио{% else %}Anvarjon | Portfolio{% endif %}{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">{% if current_language == 'ru' %}Студент Computer Science · Django-разработчик · Энтузиаст AI{% else %}Computer Science Student · Django Developer · AI Enthusiast{% endif %}</p>
+    <h1>{% if current_language == 'ru' %}Здравствуйте, я Анваржон.{% else %}Hello, I'm Anvarjon.{% endif %}</h1>
+    <p class="lede">
+      {% if current_language == 'ru' %}
+      Я создаю надежные веб-приложения на Django, проектирую аккуратные API и использую AI для решения практических задач.
+      {% else %}
+      I build reliable web apps with Django, craft clean APIs, and experiment with AI to solve real-world problems.
+      {% endif %}
+    </p>
+    <div class="hero-actions">
+      <a href="{% url 'projects' lang=current_language %}" class="btn primary">{% if current_language == 'ru' %}Смотреть проекты{% else %}View Projects{% endif %}</a>
+      <a href="{% url 'resume' lang=current_language %}" class="btn ghost">{% if current_language == 'ru' %}Открыть резюме{% else %}See Resume{% endif %}</a>
+    </div>
+  </div>
+  <div class="hero-card">
+    <p class="pill">{% if current_language == 'ru' %}Открыт к стажировкам и junior-позициям{% else %}Open to internships & junior roles{% endif %}</p>
+    <ul>
+      <li>{% if current_language == 'ru' %}Сильный backend-фокус и уверенное применение production-ready подходов в Django.{% else %}Backend first mindset with production-ready Django patterns.{% endif %}</li>
+      <li>{% if current_language == 'ru' %}Уверенно создаю интерфейсы с использованием современного HTML, CSS и JavaScript.{% else %}Comfortable shipping UI with modern HTML/CSS/JS.{% endif %}</li>
+      <li>{% if current_language == 'ru' %}Есть практический опыт работы с PostgreSQL, деплоем и базовыми CI-процессами.{% else %}Hands-on with PostgreSQL, deployments, and CI basics.{% endif %}</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-header">
+    <h2>{% if current_language == 'ru' %}Технические навыки{% else %}Technical Skills{% endif %}</h2>
+    <p>{% if current_language == 'ru' %}Инструменты и технологии, с которыми я работаю чаще всего{% else %}Tools and stacks I use the most{% endif %}</p>
+  </div>
+  <div class="chips">
+    <span class="chip">Python</span>
+    <span class="chip">Django / DRF</span>
+    <span class="chip">PostgreSQL</span>
+    <span class="chip">HTML</span>
+    <span class="chip">CSS</span>
+    <span class="chip">JavaScript</span>
+    <span class="chip">Git & CI</span>
+    <span class="chip">Docker</span>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-header">
+    <h2>{% if current_language == 'ru' %}Последние проекты{% else %}Recent Projects{% endif %}</h2>
+    <p>{% if current_language == 'ru' %}Краткий обзор проектов, которые я реализовал за последнее время{% else %}A snapshot of things I've shipped recently{% endif %}</p>
+  </div>
+  <div class="project-grid">
+    {% if projects %}
+      {% for project in projects %}
+        <article class="project-card">
+          <div class="project-body">
+            <h3>{% if current_language == 'ru' and project.title_ru %}{{ project.title_ru }}{% else %}{{ project.title }}{% endif %}</h3>
+            <p>{% if current_language == 'ru' and project.description_ru %}{{ project.description_ru }}{% else %}{{ project.description }}{% endif %}</p>
+            <p class="tech">{% if current_language == 'ru' and project.technologies_ru %}{{ project.technologies_ru }}{% else %}{{ project.technologies }}{% endif %}</p>
+            <div class="project-links">
+              <a href="{{ project.github_link }}" class="link">GitHub</a>
+              {% if project.demo_link %}
+              <a href="{{ project.demo_link }}" class="link">{% if current_language == 'ru' %}Демо{% else %}Live Demo{% endif %}</a>
+              {% endif %}
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    {% else %}
+      <p class="muted">{% if current_language == 'ru' %}Проекты появятся здесь после добавления в административной панели.{% else %}Projects will appear here once added in the admin.{% endif %}</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

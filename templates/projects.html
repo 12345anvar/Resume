@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if current_language == 'ru' %}Проекты | Анваржон{% else %}Projects | Anvarjon{% endif %}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="section-header">
+    <h1>{% if current_language == 'ru' %}Проекты{% else %}Projects{% endif %}</h1>
+    <p class="muted">{% if current_language == 'ru' %}Более подробный взгляд на проекты, стоящие за ключевыми результатами.{% else %}A closer look at the work behind the highlights.{% endif %}</p>
+  </div>
+
+  <div class="project-grid">
+    {% if projects %}
+      {% for project in projects %}
+        <article class="project-card">
+          <div class="project-body">
+            <h3>{% if current_language == 'ru' and project.title_ru %}{{ project.title_ru }}{% else %}{{ project.title }}{% endif %}</h3>
+            <p>{% if current_language == 'ru' and project.description_ru %}{{ project.description_ru }}{% else %}{{ project.description }}{% endif %}</p>
+            <p class="tech">{% if current_language == 'ru' and project.technologies_ru %}{{ project.technologies_ru }}{% else %}{{ project.technologies }}{% endif %}</p>
+            <div class="project-links">
+              <a href="{{ project.github_link }}" class="link">GitHub</a>
+              {% if project.demo_link %}
+              <a href="{{ project.demo_link }}" class="link">{% if current_language == 'ru' %}Демо{% else %}Live Demo{% endif %}</a>
+              {% endif %}
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    {% else %}
+      <p class="muted">{% if current_language == 'ru' %}Пока проектов нет. Добавьте их через Django admin.{% else %}No projects yet — add them through the Django admin.{% endif %}</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

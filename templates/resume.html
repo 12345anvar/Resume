@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if current_language == 'ru' %}Резюме | Анваржон{% else %}Resume | Anvarjon{% endif %}{% endblock %}
+
+{% block content %}
+<section class="resume-header card">
+  <div>
+    <p class="eyebrow">{% if current_language == 'ru' %}Резюме{% else %}Resume{% endif %}</p>
+    <h1>{% if current_language == 'ru' %}Анваржон{% else %}Anvarjon{% endif %}</h1>
+    <p class="lede">{% if current_language == 'ru' %}Django-разработчик начального уровня, ориентированный на создание быстрых и понятных backend-решений и аккуратных адаптивных интерфейсов.{% else %}Early-career Django developer focused on building fast, readable backends and clean, responsive UIs.{% endif %}</p>
+  </div>
+  <div class="resume-contact">
+    <p>Email: <a href="anvar.master07gmail.com">anvar.master07gmail.com</a></p>
+    <p>{% if current_language == 'ru' %}Телефон{% else %}Phone{% endif %}: +998 99 015 41 35</p>
+    <p>{% if current_language == 'ru' %}Локация{% else %}Location{% endif %}: {% if current_language == 'ru' %}Ташкент, Узбекистан{% else %}Tashkent, Uzbekistan{% endif %}</p>
+    <p><a href="https://github.com/12345anvar" class="link">GitHub</a> | <a href="https://www.linkedin.com/in/anvarjon-axmadjonov-1598703bb/" class="link">LinkedIn</a></p>
+  </div>
+</section>
+
+<section class="resume-grid">
+  <article class="card">
+    <div class="section-header tight">
+      <h2>{% if current_language == 'ru' %}Опыт{% else %}Experience{% endif %}</h2>
+      <p class="muted">{% if current_language == 'ru' %}Проекты, стажировки и практический опыт{% else %}Projects, internships, and hands-on work{% endif %}</p>
+    </div>
+    <div class="item">
+      <div class="item-head">
+        <div>
+          <h3>{% if current_language == 'ru' %}Django-разработчик (стажер){% else %}Django Developer (Intern){% endif %}</h3>
+          <p class="muted">{% if current_language == 'ru' %}Название компании | Локация | <!-- add start-end dates -->{% else %}Company Name | Location | <!-- add start-end dates -->{% endif %}</p>
+        </div>
+        <span class="tag">{% if current_language == 'ru' %}Стажировка{% else %}Internship{% endif %}</span>
+      </div>
+      <ul class="bullets">
+        <li>{% if current_language == 'ru' %}Разрабатывал и разворачивал RESTful endpoints на Django/DRF, обслуживавшие <!-- add metric --> запросов в день.{% else %}Built and deployed RESTful endpoints in Django/DRF that served <!-- add metric --> daily requests.{% endif %}</li>
+        <li>{% if current_language == 'ru' %}Реализовал аутентификацию, пагинацию и валидацию сериализаторов, что позволило сократить количество API-ошибок на <!-- add metric -->%.{% else %}Implemented authentication, pagination, and serializer validation to cut API errors by <!-- add metric -->%.{% endif %}</li>
+        <li>{% if current_language == 'ru' %}Работал совместно с дизайном над адаптивным интерфейсом с использованием семантического HTML и современного CSS.{% else %}Collaborated with design to deliver a responsive UI using semantic HTML and modern CSS.{% endif %}</li>
+      </ul>
+    </div>
+    <div class="item">
+      <div class="item-head">
+        <div>
+          <h3>{% if current_language == 'ru' %}Участник Open Source{% else %}Open Source Contributor{% endif %}</h3>
+          <p class="muted">{% if current_language == 'ru' %}Название проекта | Удаленно | <!-- add year -->{% else %}Project Name | Remote | <!-- add year -->{% endif %}</p>
+        </div>
+        <span class="tag">{% if current_language == 'ru' %}Волонтерство{% else %}Volunteer{% endif %}</span>
+      </div>
+      <ul class="bullets">
+        <li>{% if current_language == 'ru' %}Исправлял баги и рефакторил views/templates, улучшив показатели Lighthouse на <!-- add metric --> пунктов.{% else %}Fixed bugs and refactored views/templates, improving lighthouse scores by <!-- add metric --> points.{% endif %}</li>
+        <li>{% if current_language == 'ru' %}Писал тесты и документацию, поддерживая покрытие выше <!-- add metric -->%.{% else %}Wrote tests and documentation to keep coverage above <!-- add metric -->%.{% endif %}</li>
+      </ul>
+    </div>
+    <!-- Add another role above this line if needed -->
+  </article>
+
+  <article class="card">
+    <div class="section-header tight">
+      <h2>{% if current_language == 'ru' %}Проекты{% else %}Projects{% endif %}</h2>
+      <p class="muted">{% if current_language == 'ru' %}Избранные работы, отражающие требования к желаемым ролям{% else %}Selected work that mirrors job requirements{% endif %}</p>
+    </div>
+    <div class="item">
+      <div class="item-head">
+        <div>
+          <h3>{% if current_language == 'ru' %}Сайт-портфолио и резюме{% else %}Portfolio & Resume Site{% endif %}</h3>
+          <p class="muted">Django | PostgreSQL | Tailored UI</p>
+        </div>
+        <span class="tag">{% if current_language == 'ru' %}Избранное{% else %}Featured{% endif %}</span>
+      </div>
+      <ul class="bullets">
+        <li>{% if current_language == 'ru' %}Динамические карточки проектов, управляемые через Django admin с поддержкой загрузки медиафайлов.{% else %}Dynamic project cards driven by the Django admin with media uploads.{% endif %}</li>
+        <li>{% if current_language == 'ru' %}Переиспользуемый базовый шаблон и дизайн-система для быстрой итерации.{% else %}Reusable base template and design system for fast iteration.{% endif %}</li>
+        <li>{% if current_language == 'ru' %}Структурированный макет резюме, готовый к ATS-friendly экспорту в PDF.{% else %}Structured resume layout ready for ATS-friendly export to PDF.{% endif %}</li>
+      </ul>
+    </div>
+    <div class="item">
+      <div class="item-head">
+        <div>
+          <h3>{% if current_language == 'ru' %}Онлайн-магазин технологий{% else %}Online tech store{% endif %}</h3>
+          <p class="muted">Django | PostgreSQL | Tailored UI</p>
+        </div>
+        <span class="tag">{% if current_language == 'ru' %}Проект{% else %}Project{% endif %}</span>
+      </div>
+      <ul class="bullets">
+        <li>{% if current_language == 'ru' %}Мебель.{% else %}Furniture.{% endif %}</li>
+        <li>{% if current_language == 'ru' %}Пиццерия.{% else %}Pizzaria.{% endif %}</li>
+        <li>{% if current_language == 'ru' %}Интернет-магазин.{% else %}Online Store.{% endif %}</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="section-header tight">
+      <h2>{% if current_language == 'ru' %}Образование{% else %}Education{% endif %}</h2>
+      <p class="muted">{% if current_language == 'ru' %}Формальное обучение{% else %}Formal studies{% endif %}</p>
+    </div>
+    <div class="item">
+      <div class="item-head">
+        <div>
+          <h3>Tashkent State University of Economics (TSUE)</h3>
+          <p class="muted">{% if current_language == 'ru' %}Банковское дело и финансы | 2025-2029{% else %}Banking and Finance | 2025-2029{% endif %}</p>
+        </div>
+        <span class="tag">{% if current_language == 'ru' %}Бакалавриат{% else %}Undergraduate{% endif %}</span>
+      </div>
+      <p class="muted">{% if current_language == 'ru' %}Профильные дисциплины: структуры данных, алгоритмы, базы данных.{% else %}Relevant coursework: Data Structures, Algorithms, Databases.{% endif %}</p>
+      <p class="muted">{% if current_language == 'ru' %}Также в настоящее время я прохожу обучение в Najot Ta'lim на направлении Modern Jobs, сейчас идет 7-й месяц обучения.{% else %}Currently I am studying at Najot Ta'lim in the Modern Jobs course, and I am now in the 7th month of study.{% endif %}</p>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="section-header tight">
+      <h2>{% if current_language == 'ru' %}Навыки{% else %}Skills{% endif %}</h2>
+      <p class="muted">{% if current_language == 'ru' %}Практические сильные стороны{% else %}Practical strengths{% endif %}</p>
+    </div>
+    <div class="chips">
+      <span class="chip">Python</span>
+      <span class="chip">Django / DRF</span>
+      <span class="chip">PostgreSQL</span>
+      <span class="chip">HTML & CSS</span>
+      <span class="chip">JavaScript</span>
+      <span class="chip">Git & CI</span>
+      <span class="chip">Docker</span>
+      <span class="chip">Unit Testing</span>
+    </div>
+    <p class="muted">{% if current_language == 'ru' %}При необходимости под конкретную роль сюда можно добавить облачные сервисы и другие технологии.{% else %}Add cloud providers or other stacks here if required by the role.{% endif %}</p>
+  </article>
+
+  <article class="card">
+    <div class="section-header tight">
+      <h2>{% if current_language == 'ru' %}Языки и сертификаты{% else %}Languages & Certifications{% endif %}</h2>
+      <p class="muted">{% if current_language == 'ru' %}Подтверждение коммуникационных навыков и обучения{% else %}Proof of communication and learning{% endif %}</p>
+    </div>
+    <ul class="bullets">
+      <li>{% if current_language == 'ru' %}Узбекский - родной{% else %}Uzbek - Native{% endif %}</li>
+      <li>{% if current_language == 'ru' %}Английский - CEFR B1{% else %}English - CEFR B1{% endif %}</li>
+      <li>{% if current_language == 'ru' %}Русский - B1{% else %}Russian - B1{% endif %}</li>
+    </ul>
+
+  </article>
+</section>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if current_language == 'ru' %}Контакты | Анваржон{% else %}Contact | Anvarjon{% endif %}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="section-header">
+    <h1>{% if current_language == 'ru' %}Контакты{% else %}Contact{% endif %}</h1>
+    <p class="muted">{% if current_language == 'ru' %}Готов обсудить вакансии, проекты и возможное сотрудничество.{% else %}Let's talk about roles, projects, or collaboration.{% endif %}</p>
+  </div>
+
+  <div class="contact-grid">
+    <article class="card">
+      <h3>{% if current_language == 'ru' %}Прямые контакты{% else %}Direct{% endif %}</h3>
+      <ul class="bullets">
+        <li>Email: <a href="mailto:mi4093041@gmail.com">mi4093041@gmail.com</a></li>
+        <li>{% if current_language == 'ru' %}Телефон{% else %}Phone{% endif %}: +998 99 015 41 35</li>
+        <li>{% if current_language == 'ru' %}Локация{% else %}Location{% endif %}: {% if current_language == 'ru' %}Ташкент, Узбекистан{% else %}Tashkent, Uzbekistan{% endif %}</li>
+      </ul>
+      <h3>{% if current_language == 'ru' %}Социальные сети{% else %}Social{% endif %}</h3>
+      <ul class="bullets">
+        <li><a href="https://instagram.com/mas_ter12024" target="_blank">Instagram</a></li>
+        <li><a href="https://t.me/gamer007a" target="_blank">Telegram</a></li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>{% if current_language == 'ru' %}Профили{% else %}Profiles{% endif %}</h3>
+      <ul class="bullets">
+        <li><a class="link" href="https://github.com/12345anvar">GitHub</a></li>
+        <!--<li>&lt;!&ndash; add portfolio or blog link &ndash;&gt;</li>-->
+      </ul>
+    </article>
+
+    <article class="card">
+      <h3>{% if current_language == 'ru' %}Доступность{% else %}Availability{% endif %}</h3>
+      <p>{% if current_language == 'ru' %}Открыт к стажировкам и позициям junior-разработчика.{% else %}Open to internships and junior developer roles.{% endif %}</p>
+    </article>
+  </div>
+</section>
+{% endblock %}

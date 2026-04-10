@@ -1,0 +1,64 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="{{ current_language|default:'en' }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{% if current_language == 'ru' %}Анваржон | Портфолио и резюме{% else %}Anvarjon | Portfolio & Resume{% endif %}{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <style>
+    .topbar-actions,
+    .language-switcher {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .language-switcher {
+      margin: 0;
+    }
+
+    .language-switcher .nav-cta {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .language-switcher .nav-cta.is-active {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <a href="{% url 'home' lang=current_language %}">{% if current_language == 'ru' %}Анваржон{% else %}Anvarjon{% endif %}</a>
+    </div>
+    <nav class="nav">
+      <a href="{% url 'home' lang=current_language %}">{% if current_language == 'ru' %}Главная{% else %}Home{% endif %}</a>
+      <a href="{% url 'about' lang=current_language %}">{% if current_language == 'ru' %}Обо мне{% else %}About{% endif %}</a>
+      <a href="{% url 'projects' lang=current_language %}">{% if current_language == 'ru' %}Проекты{% else %}Projects{% endif %}</a>
+      <a href="{% url 'resume' lang=current_language %}">{% if current_language == 'ru' %}Резюме{% else %}Resume{% endif %}</a>
+      <a href="{% url 'contact' lang=current_language %}">{% if current_language == 'ru' %}Контакты{% else %}Contact{% endif %}</a>
+    </nav>
+    <div class="topbar-actions">
+      <form class="language-switcher" action="{% url 'switch_language' %}" method="post">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.path }}">
+        <button class="nav-cta{% if current_language == 'en' %} is-active{% endif %}" type="submit" name="language" value="en">EN</button>
+        <button class="nav-cta{% if current_language == 'ru' %} is-active{% endif %}" type="submit" name="language" value="ru">RU</button>
+      </form>
+      <a class="nav-cta" href="{% if current_language == 'ru' %}{% static 'files/Anvarjon_CV.pdf.gz' %}{% else %}{% static 'files/Anvarjon_CV_EN.pdf.gz' %}{% endif %}" download>{% if current_language == 'ru' %}Скачать CV{% else %}Download CV{% endif %}</a>
+    </div>
+  </header>
+
+  <main class="page">
+    {% block content %}
+    {% endblock %}
+  </main>
+
+  <footer class="footer">
+    <p>&copy; {% now "Y" %} {% if current_language == 'ru' %}Анваржон &bull; Создано на Django{% else %}Anvarjon &bull; Crafted with Django{% endif %}</p>
+  </footer>
+</body>
+</html>

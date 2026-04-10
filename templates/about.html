@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if current_language == 'ru' %}Обо мне | Анваржон{% else %}About | Anvarjon{% endif %}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="section-header">
+    <h1>{% if current_language == 'ru' %}Обо мне{% else %}About Me{% endif %}</h1>
+    <p class="muted">{% if current_language == 'ru' %}Кратко о том, кто я и как подхожу к работе.{% else %}A quick snapshot of who I am and how I work.{% endif %}</p>
+  </div>
+
+  <div class="two-col">
+    <article class="card">
+      <h3>{% if current_language == 'ru' %}Чем я занимаюсь{% else %}What I do{% endif %}</h3>
+      <ul class="bullets">
+        <li>{% if current_language == 'ru' %}Разрабатываю backend-часть на Django с понятным разделением ответственности и поддерживаемыми шаблонами.{% else %}Build Django backends with clear separation of concerns and maintainable templates.{% endif %}</li>
+        <li>{% if current_language == 'ru' %}Преобразую идеи в адаптивные интерфейсы с использованием семантического HTML и современного CSS.{% else %}Translate ideas into responsive frontends with semantic HTML and modern CSS.{% endif %}</li>
+        <li>{% if current_language == 'ru' %}Работаю короткими итерациями, регулярно выпускаю результат и оцениваю его пользу.{% else %}Work in small iterations, ship often, and measure impact.{% endif %}</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h3>{% if current_language == 'ru' %}Сейчас изучаю{% else %}Currently learning{% endif %}</h3>
+      <p class="muted">{% if current_language == 'ru' %}Расширяю навыки под роли, на которые ориентируюсь.{% else %}Expanding skills to match the roles I'm targeting.{% endif %}</p>
+      <ul class="bullets">
+        <li>{% if current_language == 'ru' %}Углубляю знания в Django Rest Framework и современных паттернах аутентификации.{% else %}Deepening knowledge of Django Rest Framework and authentication patterns.{% endif %}</li>
+        <li>{% if current_language == 'ru' %}Изучаю деплой с Docker и container-first подход к разработке.{% else %}Exploring deployment with Docker and container-first workflows.{% endif %}</li>
+        <li>{% if current_language == 'ru' %}Изучаю основы кибербезопасности.{% else %}Studying Cyber Security fundamentals.{% endif %}</li>
+        <li>{% if current_language == 'ru' %}Осваиваю фундаментальные подходы к анализу данных.{% else %}Learning Data Analysis fundamentals.{% endif %}</li>
+      </ul>
+    </article>
+  </div>
+
+  <article class="card">
+    <h3>{% if current_language == 'ru' %}Ключевые сильные стороны{% else %}Highlights{% endif %}</h3>
+    <ul class="bullets">
+      <li>{% if current_language == 'ru' %}Комфортно работаю в команде через Git, code review и легковесные agile-практики.{% else %}Comfortable collaborating via Git, code reviews, and lightweight agile ceremonies.{% endif %}</li>
+      <li>{% if current_language == 'ru' %}Пишу документацию и короткие поясняющие walkthrough-материалы, чтобы команде было проще двигаться синхронно.{% else %}Write documentation and short Loom-style walkthroughs to keep teams aligned.{% endif %}</li>
+      <!--<li>&lt;!&ndash; add a notable achievement or award &ndash;&gt;</li>-->
+    </ul>
+  </article>
+</section>
+{% endblock %}
